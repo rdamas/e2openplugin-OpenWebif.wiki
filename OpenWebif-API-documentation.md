@@ -1,5 +1,3 @@
-{:toc max_level=3 }
-
 #Calling API methods
 
 The OpenWebif API in general either creates XML or JSON results, depending on which prefix you use to call the API. Using /web/\<method> creates XML answers whereas /api/\<method> returns JSON objects. XML and JSON answers do not necessarily return the same information.

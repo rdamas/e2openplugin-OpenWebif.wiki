@@ -572,3 +572,108 @@ with sRef parameter:
     ]
 }
 ```
+
+##servicesm3u
+
+Mostly equals getservices.
+
+Parameter:
+* bRef - service reference
+
+##subservices
+
+Returns subservices of current service.
+
+```xml
+<e2servicelist>
+	<e2service>
+		<e2servicereference>1:0:16:12:4:85:C00000:0:0:0:</e2servicereference>
+		<e2servicename>Sky Select</e2servicename>
+	</e2service>
+	<e2service>
+		<e2servicereference>1:0:1:12:4:85:C00000:0:0:0::Sky Select</e2servicereference>
+		<e2servicename>Sky Select</e2servicename>
+	</e2service>
+	<e2service>
+		<e2servicereference>1:0:1:FB:3:85:C00000:12:4:0::389 - 10%3a15</e2servicereference>
+		<e2servicename>389 - 10:15</e2servicename>
+	</e2service>
+	<e2service>
+		<e2servicereference>1:0:1:14B:2:85:C00000:12:4:0::389 - 11%3a15</e2servicereference>
+		<e2servicename>389 - 11:15</e2servicename>
+	</e2service>
+	<e2service>
+		<e2servicereference>1:0:1:105:3:85:C00000:12:4:0::389 - 12%3a00</e2servicereference>
+		<e2servicename>389 - 12:00</e2servicename>
+	</e2service>
+	<e2service>
+		<e2servicereference>1:0:1:141:2:85:C00000:12:4:0::382 - 11%3a15</e2servicereference>
+		<e2servicename>382 - 11:15</e2servicename>
+	</e2service>
+	<e2service>
+		<e2servicereference>1:0:1:12D:3:85:C00000:12:4:0::385 - 12%3a30</e2servicereference>
+		<e2servicename>385 - 12:30</e2servicename>
+	</e2service>
+	<e2service>
+		<e2servicereference>1:0:1:137:2:85:C00000:12:4:0::379 - 10%3a30</e2servicereference>
+		<e2servicename>379 - 10:30</e2servicename>
+	</e2service>
+</e2servicelist>
+```
+
+```json
+{
+    "services": [
+        {
+            "servicereference": "1:0:16:12:4:85:C00000:0:0:0:",
+            "servicename": "\u0086Sky\u0087 \u0086Sel\u0087ect"
+        },
+        {
+            "servicereference": "1:0:1:12:4:85:C00000:0:0:0::Sky Select",
+            "servicename": "Sky Select"
+        },
+        {
+            "servicereference": "1:0:1:FB:3:85:C00000:12:4:0::389 - 10%3a15",
+            "servicename": "389 - 10:15"
+        },
+        {
+            "servicereference": "1:0:1:14B:2:85:C00000:12:4:0::389 - 11%3a15",
+            "servicename": "389 - 11:15"
+        },
+        {
+            "servicereference": "1:0:1:105:3:85:C00000:12:4:0::389 - 12%3a00",
+            "servicename": "389 - 12:00"
+        },
+        {
+            "servicereference": "1:0:1:141:2:85:C00000:12:4:0::382 - 11%3a15",
+            "servicename": "382 - 11:15"
+        },
+        {
+            "servicereference": "1:0:1:12D:3:85:C00000:12:4:0::385 - 12%3a30",
+            "servicename": "385 - 12:30"
+        },
+        {
+            "servicereference": "1:0:1:137:2:85:C00000:12:4:0::379 - 10%3a30",
+            "servicename": "379 - 10:30"
+        }
+    ]
+}
+```
+
+##parentcontrollist
+
+Return the parental control list
+
+```xml
+<e2servicelist>
+</e2servicelist>
+```
+
+```json
+{
+    "services": [],
+    "type": "blacklist",
+    "result": true
+}
+```
+

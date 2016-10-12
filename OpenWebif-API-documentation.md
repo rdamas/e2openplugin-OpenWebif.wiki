@@ -601,11 +601,11 @@ Parameter:
                     "servicereference": "1:0:19:283D:3FB:1:C00000:0:0:0:",
                     "servicename": "Das Erste HD"
                 },
-                // ...
+                /* ... */
             ],
             "servicename": "Favourites"
         },
-        // ...
+        /* ... */
     ],
     "result": true
 }
@@ -649,7 +649,7 @@ JSOn replies:
             "servicereference": "1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet",
             "servicename": "Favourites"
         },
-        // ...
+        /* ... */
     ]
 }
 ```
@@ -663,7 +663,7 @@ with sRef parameter:
             "servicereference": "1:0:19:283D:3FB:1:C00000:0:0:0:",
             "servicename": "Das Erste HD"
         },
-        // ...
+        /* ... */
         {
             "servicereference": "1:0:19:2B7A:3F3:1:C00000:0:0:0:",
             "servicename": "zdf_neo HD"
@@ -801,7 +801,7 @@ Parameters:
             "servicereference": "1:0:19:283D:3FB:1:C00000:0:0:0:",
             "isplayable": true
         },
-        // ...
+        /* ... */
     ],
     "result": true
 }
@@ -1568,7 +1568,7 @@ Parameters:
             "shortdesc": "Die letzte Seilbahn",
             "longdesc": "Krimiserie, \u00d6sterreich 2002\u008aW\u00e4hrend einer Party wird eine Frau ermordet. Andreas ist vor Ort, hat in der Band seines besten Freundes Charly als Gitarrist ausgeholfen. Ausgerechnet Charly ger\u00e4t unter Tatverdacht.\u008aDazu kommt, dass die Mordwaffe als Andreas' Dienstpistole identifiziert wird. F\u00fcr den jungen Kitzb\u00fcheler Kriminalisten und seine Kollegin Karin eine \u00fcberaus heikle und sehr emotionsgeladene Situation.\u008aDarsteller:\u008aKarin Kofler - Kristina Sprenger\u008aAndreas Blitz - Hans Sigl\u008aGr\u00e4fin Sch\u00f6nberg - Andrea L'Arronge\u008aHannes Kofler - Heinz Marecek\u008aEva - Eva Maria Marold\u008aKroisleitner - Ferry \u00d6llinger\u008aDr. Silvia Pfaundler - Anja St\u00f6hr\u008aWolfgang Zykan - Martin Gruber\u008aUte Beck - Edita Malovic\u008aCharly Heinrich - Matthias Kahler\u008aJudith Gruber - Katharina Quast\u008aIrene Thaler - Pia Baresch\u008aAnselm M\u00fcller - Gunther Gillian\u008aund andere\u008aRegie: Stefan Klisch\u008aBuch\/Autor: Martin Ambrosch\u008aKamera: Christoph Chass\u00e9e\u008aMusik: Gerd Schuller\u008aHD-Produktion\u008aAltersfreigabe: 6"
         },
-        // ...
+        /* ... */
     ],
     "result": true
 }
@@ -1627,7 +1627,7 @@ Return value for JSON produces additionally information about running service:
         "iswidescreen": true
     },
     "events": [
-    // ... like before
+    /* ... like before */
     ],
     "return": true
 }

@@ -1,3 +1,5 @@
+#Table of Contents
+
 [about](#about)  
 [addlocation](#addlocation)  
 [bouquets](#bouquets)  
@@ -1494,4 +1496,284 @@ Device info - similar to `about`
     "kernelver": "3.14.28"
 }
 ```
+
+##getipv6
+
+In XML context returns text: `My IP address is:`
+
+```json
+{
+    "firstpublic": ""
+}
+```
+
+##epgbouquet
+
+"Now" EPG for bouquet given by parameter bRef
+
+Parameters:
+* bRef - service reference for bouquet
+* time - (optional) begin time
+
+```xml
+<e2eventlist>
+	<e2event>
+		<e2eventid>54307</e2eventid>
+		<e2eventstart>1476281700</e2eventstart>
+		<e2eventduration>2700</e2eventduration>
+		<e2eventcurrenttime>1476282186</e2eventcurrenttime>
+		<e2eventtitle>Lecker aufs Land - Eine kulinarische Reise (4/6)</e2eventtitle>
+		<e2eventdescription>nach Hohenlohe zu Carmen Mack</e2eventdescription>
+		<e2eventdescriptionextended>Carmen Mack ist auf dem elterlichen Hof groß geworden. Doch die Landwirtschaft im hohenlohischen Weikersholz zu übernehmen, kam ihr zunächst nicht in den Sinn. Sie machte eine Ausbildung zur pharmazeutisch-technischen Assistentin und wollte ihren eigenen Weg gehen. Doch mit ihrem Mann Michael, der als Speditionskaufmann arbeitete,  fasste sie sich ein Herz und führte den Betrieb, den Carmens Großvater gegründet hat, weiter. Diesen Schritt haben beide nicht bereut. Michael schulte zum Landwirtschaftsmeister um und die beiden bekamen vier Kinder.Produziert in HD</e2eventdescriptionextended>
+		<e2eventservicereference>1:0:19:283D:3FB:1:C00000:0:0:0:</e2eventservicereference>
+		<e2eventservicename>Das Erste HD</e2eventservicename>
+	</e2event>
+	<e2event>
+		<e2eventid>16443</e2eventid>
+		<e2eventstart>1476281400</e2eventstart>
+		<e2eventduration>3000</e2eventduration>
+		<e2eventcurrenttime>1476282186</e2eventcurrenttime>
+		<e2eventtitle>SOKO Kitzbühel</e2eventtitle>
+		<e2eventdescription>Die letzte Seilbahn</e2eventdescription>
+		<e2eventdescriptionextended>Krimiserie, Österreich 2002Während einer Party wird eine Frau ermordet. Andreas ist vor Ort, hat in der Band seines besten Freundes Charly als Gitarrist ausgeholfen. Ausgerechnet Charly gerät unter Tatverdacht.Dazu kommt, dass die Mordwaffe als Andreas' Dienstpistole identifiziert wird. Für den jungen Kitzbüheler Kriminalisten und seine Kollegin Karin eine überaus heikle und sehr emotionsgeladene Situation.Darsteller:Karin Kofler - Kristina SprengerAndreas Blitz - Hans SiglGräfin Schönberg - Andrea L'ArrongeHannes Kofler - Heinz MarecekEva - Eva Maria MaroldKroisleitner - Ferry ÖllingerDr. Silvia Pfaundler - Anja StöhrWolfgang Zykan - Martin GruberUte Beck - Edita MalovicCharly Heinrich - Matthias KahlerJudith Gruber - Katharina QuastIrene Thaler - Pia BareschAnselm Müller - Gunther Gillianund andereRegie: Stefan KlischBuch/Autor: Martin AmbroschKamera: Christoph ChasséeMusik: Gerd SchullerHD-ProduktionAltersfreigabe: 6</e2eventdescriptionextended>
+		<e2eventservicereference>1:0:19:2B66:3F3:1:C00000:0:0:0:</e2eventservicereference>
+		<e2eventservicename>ZDF HD</e2eventservicename>
+	</e2event>
+	<!-- ... -->
+</e2eventlist>
+```
+
+```json
+{
+    "events": [
+        {
+            "sname": "Das Erste HD",
+            "title": "Lecker aufs Land - Eine kulinarische Reise (4\/6)",
+            "begin_timestamp": 1476281700,
+            "now_timestamp": 1476282301,
+            "sref": "1:0:19:283D:3FB:1:C00000:0:0:0:",
+            "id": 54307,
+            "duration_sec": 2700,
+            "shortdesc": "nach Hohenlohe zu Carmen Mack",
+            "longdesc": "Carmen Mack ist auf dem elterlichen Hof gro\u00df geworden. Doch die Landwirtschaft im hohenlohischen Weikersholz zu \u00fcbernehmen, kam ihr zun\u00e4chst nicht in den Sinn. Sie machte eine Ausbildung zur pharmazeutisch-technischen Assistentin und wollte ihren eigenen Weg gehen. Doch mit ihrem Mann Michael, der als Speditionskaufmann arbeitete,  fasste sie sich ein Herz und f\u00fchrte den Betrieb, den Carmens Gro\u00dfvater gegr\u00fcndet hat, weiter. Diesen Schritt haben beide nicht bereut. Michael schulte zum Landwirtschaftsmeister um und die beiden bekamen vier Kinder.\u008aProduziert in HD"
+        },
+        {
+            "sname": "ZDF HD",
+            "title": "SOKO Kitzb\u00fchel",
+            "begin_timestamp": 1476281400,
+            "now_timestamp": 1476282301,
+            "sref": "1:0:19:2B66:3F3:1:C00000:0:0:0:",
+            "id": 16443,
+            "duration_sec": 3000,
+            "shortdesc": "Die letzte Seilbahn",
+            "longdesc": "Krimiserie, \u00d6sterreich 2002\u008aW\u00e4hrend einer Party wird eine Frau ermordet. Andreas ist vor Ort, hat in der Band seines besten Freundes Charly als Gitarrist ausgeholfen. Ausgerechnet Charly ger\u00e4t unter Tatverdacht.\u008aDazu kommt, dass die Mordwaffe als Andreas' Dienstpistole identifiziert wird. F\u00fcr den jungen Kitzb\u00fcheler Kriminalisten und seine Kollegin Karin eine \u00fcberaus heikle und sehr emotionsgeladene Situation.\u008aDarsteller:\u008aKarin Kofler - Kristina Sprenger\u008aAndreas Blitz - Hans Sigl\u008aGr\u00e4fin Sch\u00f6nberg - Andrea L'Arronge\u008aHannes Kofler - Heinz Marecek\u008aEva - Eva Maria Marold\u008aKroisleitner - Ferry \u00d6llinger\u008aDr. Silvia Pfaundler - Anja St\u00f6hr\u008aWolfgang Zykan - Martin Gruber\u008aUte Beck - Edita Malovic\u008aCharly Heinrich - Matthias Kahler\u008aJudith Gruber - Katharina Quast\u008aIrene Thaler - Pia Baresch\u008aAnselm M\u00fcller - Gunther Gillian\u008aund andere\u008aRegie: Stefan Klisch\u008aBuch\/Autor: Martin Ambrosch\u008aKamera: Christoph Chass\u00e9e\u008aMusik: Gerd Schuller\u008aHD-Produktion\u008aAltersfreigabe: 6"
+        },
+        // ...
+    ],
+    "result": true
+}
+```
+
+##epgmulti
+
+Like `epgbouquet`, but produces entries for more than just the now running programs.
+
+Parameters:
+* bRef - service reference for bouquet
+* time - (optional) unix timestamp for first events
+* endTime - (optional) unix timestamp for last events
+
+##epgnow
+
+Like `epgbouquet` with time parameter not set.
+
+Parameters:
+* bRef - service reference for bouquet
+
+##epgnext
+
+Like `epgbouquet` but with upcoming events
+
+Parameters:
+* bRef - service reference for bouquet
+
+##epgnownext
+
+Like `epgbouquet` but with current and upcoming events
+
+Parameters:
+* bRef - service reference for bouquet
+
+Return value for JSON produces additionally information about running service:
+
+```json
+    "info": {
+        "onid": 133,
+        "txtpid": 32,
+        "pmtpid": 97,
+        "name": "NatGeo HD",
+        "tsid": 13,
+        "pcrpid": 511,
+        "sid": 112,
+        "namespace": 12582912,
+        "height": 1080,
+        "apid": 515,
+        "width": 1920,
+        "result": true,
+        "aspect": 3,
+        "provider": "SKY",
+        "ref": "1:0:19:70:D:85:C00000:0:0:0:",
+        "vpid": 511,
+        "iswidescreen": true
+    },
+    "events": [
+    // ... like before
+    ],
+    "return": true
+}
+```
+
+##epgservicelistnownext
+
+Not working?
+
+##epgsearch
+
+Search EPG for search phrase.
+
+Parameters:
+* search - search phrase
+* endtime - (optional) 
+
+##epgsearchrss
+
+Search EPG for search phrase. Output RSS, no difference in JSON context
+
+Parameters:
+* search - search phrase
+* endtime - (optional) 
+
+##epgservice
+
+Get EPG for a channel.
+
+Parameters:
+* sRef - service reference
+* time - (optional) begin time
+* endTime - (optional) end time
+
+##epgservicenow
+
+Get Now-EPG for a channel.
+
+Parameters:
+* sRef - service reference
+
+##epgservicenext
+
+Get Next-EPG for a channel.
+
+Parameters:
+* sRef - service reference
+
+##epgsimilar
+
+Get EPG suggestions for similar events like given
+
+Parameters:
+* sRef - service reference
+* eventid - event id
+
+##event
+
+Parameters:
+* sref - service reference
+* idev - ???
+
+##getcurrent
+
+Now-Next-EPG for currently running service or movie.
+
+##getpid
+
+```json
+{
+    "apid": "203", 
+    "host": "vusolo4k", 
+    "ppid": "61", 
+    "vpid": "1ff"
+}
+```
+
+##collapsemenu
+
+Used internally for config.
+
+Parameters:
+* name
+
+##expandmenu
+
+Used internally for config.
+
+Parameters:
+* name
+
+##remotegrabscreenshot
+
+Used internally for config.
+
+Parameters:
+* checked - one of true, false
+
+```json
+{
+    "result": true
+}
+```
+
+##zapstream
+
+Used internally for config.
+
+Parameters:
+* checked - one of true, false
+
+```json
+{
+    "result": true
+}
+```
+
+##epgsearchtype
+
+Used internally for config.
+
+Parameters:
+* checked - one of true, false
+
+```json
+{
+    "result": true
+}
+```
+
+##streamm3u
+
+Create a m3u file for given service reference; use given name in m3u.
+
+Parameters:
+* ref - (optional)
+* name - (optional)
+* device - (optional) if phone, default to transcoding port
+* port - (optional) streaming port
+
+##tsm3u
+
+Create a m3u file for streaming a file
+
+Parameters:
+* file - file to stream
+* device - (optional) if phone, default to transcoding port
+* port - (optional) streaming port
 

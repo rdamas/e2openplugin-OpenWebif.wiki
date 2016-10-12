@@ -416,3 +416,159 @@ Parameters:
     "result": true
 }
 ```
+
+##supports_powerup_without_waking_tv
+
+Does not return a XML answer.
+
+Returns "true" if the image supports the function "Power on without TV", "false" otherwise.
+
+##set_powerup_without_waking_tv
+
+Does not return a XML answer.
+
+The box will power on once skipping the HDMI-CEC communication when called.
+
+##getlocations
+
+Returns a list of known movie locations.
+
+```xml
+<e2locations>
+	<e2location>/media/hdd/movie/</e2location>
+	<e2location>/media/hdd1/</e2location>
+</e2locations>
+```
+
+```json
+{
+    "result": true,
+    "locations": [
+        "/media/hdd/movie/",
+        "/media/hdd1/"
+    ]
+}
+```
+
+##getcurrlocation
+
+Returns current or default movie list location.
+
+```xml
+<e2locations>
+	<e2location>/media/hdd/movie/</e2location>
+</e2locations>
+```
+
+```json
+{
+    "result": true,
+    "location": "/media/hdd/movie/"
+}
+```
+
+##getallservices
+
+Returns a list of all services in all user bouquets.
+
+Parameter:
+* type - (optional) on of tv, radio; defaults to tv.
+* renameserviceforxmbc - 
+
+```xml
+<e2servicelistrecursive>
+    <e2bouquet>
+        <e2servicereference>1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "userbouquet.favourites.tv" ORDER BY bouquet</e2servicereference>
+        <e2servicename>Hauptsender</e2servicename>
+        <e2servicelist>
+            <e2service>
+                <e2servicereference>1:0:19:283D:3FB:1:C00000:0:0:0:</e2servicereference>
+                <e2servicename>Das Erste HD</e2servicename>
+            </e2service>
+            ...
+        </e2servicelist>
+    </e2bouquet>
+    ...
+</e2servicelistrecursive>
+```
+
+```json
+{
+    "services": [
+        {
+            "servicereference": "1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet",
+            "subservices": [
+                {
+                    "servicereference": "1:0:19:283D:3FB:1:C00000:0:0:0:",
+                    "servicename": "Das Erste HD"
+                },
+                ...
+            ],
+            "servicename": "Favourites"
+        },
+        ...
+    ],
+    "result": true
+}
+```
+
+##getservices
+
+Return list of user bouquets or list of services for given service reference query.
+
+Parameter:
+* sRef - (optional) service reference
+* hidden - (optional) 1
+
+```xml
+<e2servicelist>
+    <e2service>
+        <e2servicereference>1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "userbouquet.favourites.tv" ORDER BY bouquet</e2servicereference>
+        <e2servicename>Favourites</e2servicename>
+    </e2service>
+    ...
+</e2servicelist>
+```
+
+with `sRef` parameter:
+```xml
+<e2servicelist>
+	<e2service>
+		<e2servicereference>1:0:19:2B8E:3F2:1:C00000:0:0:0:</e2servicereference>
+		<e2servicename>3sat HD</e2servicename>
+	</e2service>
+	...
+</e2servicelist>
+```
+
+JSOn replies:
+
+```json
+{
+    "services": [
+        {
+            "servicereference": "1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet",
+            "servicename": "Favourites"
+        },
+        ...
+    ]
+}
+```
+
+with sRef parameter:
+
+```json
+{
+    "services": [
+        {
+            "servicereference": "1:0:19:283D:3FB:1:C00000:0:0:0:",
+            "servicename": "Das Erste HD"
+        },
+        ...
+        {
+            "servicereference": "1:0:19:2B7A:3F3:1:C00000:0:0:0:",
+            "servicename": "zdf_neo HD"
+        }
+    ]
+}
+```

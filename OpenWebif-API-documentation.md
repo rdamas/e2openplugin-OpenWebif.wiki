@@ -192,7 +192,7 @@ Gives information about hardware, software and running service.
 
 or as JSON object:
 
-```json
+```javascript
 {
     "info": {
         "fp_version": 0,
@@ -309,7 +309,7 @@ or as JSON object:
 
 Returns information about running service. Does not return a XML answer.
 
-```json
+```javascript
 {
     "inStandby": "false",
     "currservice_begin": "10:00",
@@ -340,7 +340,7 @@ Return tuner signal strength.
 </e2frontendstatus>
 ```
 
-```json
+```javascript
 {
     "agc": 66,
     "tunernumber": 0,
@@ -349,6 +349,7 @@ Return tuner signal strength.
     "snr_db": 84,
     "tunertype": "DVB-S"
 }
+```
 
 ##vol
 
@@ -367,7 +368,7 @@ With `set=state` or without Parameter the current volume level is returned:
 </e2volume>
 ```
 
-```json
+```javascript
 {
     "current": 90,
     "message": "Status",
@@ -400,7 +401,7 @@ Returns audio tracks for currently running service; e.g.:
 </e2audiotracklist>
 ```
 
-```json
+```javascript
 {
     "tracklist": [
         {
@@ -434,7 +435,7 @@ Parameters:
 ```
 Returns "Error" in case of an error.
 
-```json
+```javascript
 {
     "result": true
 }
@@ -456,7 +457,7 @@ Parameter:
 </e2simplexmlresult>
 ```
 
-```json
+```javascript
 {
     "message": "Active service is now '1:0:1:6F47:445:1:C00000:0:0:0:'",
     "result": true
@@ -481,7 +482,7 @@ For a list of valid commands inspect the files under /public/static/remotes/
 </e2remotecontrol>
 ```
 
-```json
+```javascript
 {
     "message": "RC command '11' has been issued",
     "result": true
@@ -509,7 +510,7 @@ Parameters:
 </e2powerstate>
 ```
 
-```json
+```javascript
 {
     "instandby": false,
     "result": true
@@ -539,7 +540,7 @@ Returns a list of known movie locations.
 </e2locations>
 ```
 
-```json
+```javascript
 {
     "result": true,
     "locations": [
@@ -559,7 +560,7 @@ Returns current or default movie list location.
 </e2locations>
 ```
 
-```json
+```javascript
 {
     "result": true,
     "location": "/media/hdd/movie/"
@@ -591,7 +592,7 @@ Parameter:
 </e2servicelistrecursive>
 ```
 
-```json
+```javascript
 {
     "services": [
         {
@@ -642,7 +643,7 @@ with `sRef` parameter:
 
 JSOn replies:
 
-```json
+```javascript
 {
     "services": [
         {
@@ -656,7 +657,7 @@ JSOn replies:
 
 with sRef parameter:
 
-```json
+```javascript
 {
     "services": [
         {
@@ -720,7 +721,7 @@ Returns subservices of current service.
 </e2servicelist>
 ```
 
-```json
+```javascript
 {
     "services": [
         {
@@ -768,7 +769,7 @@ Return the parental control list
 </e2servicelist>
 ```
 
-```json
+```javascript
 {
     "services": [],
     "type": "blacklist",
@@ -794,7 +795,7 @@ Parameters:
 </e2servicelistplayable>
 ```
 
-```json
+```javascript
 {
     "services": [
         {
@@ -822,7 +823,7 @@ Parameters:
 </e2serviceplayable>
 ```
 
-```json
+```javascript
 {
     "result": true,
     "service": {
@@ -861,21 +862,21 @@ Possible answers:
 </e2simplexmlresult>
 ```
 
-```json
+```javascript
 {
     "message": "Path '/media/hdd/newdir' does not exist", 
     "result": false
 }
 ```
 
-```json
+```javascript
 {
     "message": "Location '/media/hdd/newdir' added succesfully", 
     "result": false
 }
 ```
 
-```json
+```javascript
 {
     "message": "Location '/media/hdd/newdir' is already existing", 
     "result": false
@@ -903,7 +904,7 @@ Parameter:
 </e2simplexmlresult>
 ```
 
-```json
+```javascript
 {
     "message": "Location '/media/hdd/newdir' removed succesfully", 
     "result": true
@@ -911,7 +912,7 @@ Parameter:
 ```
 
 
-```json
+```javascript
 {
     "message": "Location '/media/hdd/newdir' does not exist",
     "result": false
@@ -934,7 +935,7 @@ Parameters:
 </e2simplexmlresult>
 ```
 
-```json
+```javascript
 {
     "message": "Nachricht erfolgreich verschickt!", 
     "result": true
@@ -951,7 +952,7 @@ Returns the response of the message; if the dialog was not answered, the default
     <e2statetext>Antwort lautet JA!</e2statetext>
 </e2simplexmlresult>```
 
-```json
+```javascript
 {
     "message": "Antwort lautet JA!", 
     "result": true
@@ -996,7 +997,7 @@ Parameters:
 </e2movielist>
 ```
 
-```json
+```javascript
 {
     "directory": "\/media\/hdd\/movie\/",
     "movies": [
@@ -1144,7 +1145,7 @@ Steven Flynn (Arson Investigator Peter Hackett)</e2descriptionextended>
 </e2timerlist>
 ```
 
-```json
+```javascript
 {
     "timers": [
         {
@@ -1317,7 +1318,7 @@ Current time of receiver.
 </e2currenttime>
 ```
 
-```json
+```javascript
 {
     "status": true, 
     "time": "14:36:13"
@@ -1405,7 +1406,7 @@ Device info - similar to `about`
 </e2deviceinfo>
 ```
 
-```json
+```javascript
 {
     "fp_version": 0,
     "tuners": [
@@ -1501,7 +1502,7 @@ Device info - similar to `about`
 
 In XML context returns text: `My IP address is:`
 
-```json
+```javascript
 {
     "firstpublic": ""
 }
@@ -1543,7 +1544,7 @@ Parameters:
 </e2eventlist>
 ```
 
-```json
+```javascript
 {
     "events": [
         {
@@ -1606,7 +1607,7 @@ Parameters:
 
 Return value for JSON produces additionally information about running service:
 
-```json
+```javascript
     "info": {
         "onid": 133,
         "txtpid": 32,
@@ -1696,7 +1697,7 @@ Now-Next-EPG for currently running service or movie.
 
 ##getpid
 
-```json
+```javascript
 {
     "apid": "203", 
     "host": "vusolo4k", 
@@ -1726,7 +1727,7 @@ Used internally for config.
 Parameters:
 * checked - one of true, false
 
-```json
+```javascript
 {
     "result": true
 }
@@ -1739,7 +1740,7 @@ Used internally for config.
 Parameters:
 * checked - one of true, false
 
-```json
+```javascript
 {
     "result": true
 }
@@ -1752,7 +1753,7 @@ Used internally for config.
 Parameters:
 * checked - one of true, false
 
-```json
+```javascript
 {
     "result": true
 }
@@ -1760,7 +1761,7 @@ Parameters:
 
 ##streamm3u
 
-Create a m3u file for given service reference; use given name in m3u.
+Create a "stream.m3u" file for given service reference; use given name in m3u.
 
 Parameters:
 * ref - (optional)
@@ -1777,3 +1778,111 @@ Parameters:
 * device - (optional) if phone, default to transcoding port
 * port - (optional) streaming port
 
+##videom3u
+
+Create a "video.m3u" file for given service reference; use given name in m3u.
+
+Parameters:
+* ref - (optional)
+* name - (optional)
+* device - (optional) if phone, default to transcoding port
+* port - (optional) streaming port
+
+##streamcurrentm3u
+
+Create a "streamcurrent.m3u" file for current service; use given name in m3u.
+
+Parameters:
+* name - (optional)
+* device - (optional) if phone, default to transcoding port
+* port - (optional) streaming port
+
+##streamsubservices
+
+Get subservices?
+
+Parameters:
+* sRef - (optional)
+
+##servicelistreload
+
+Reload service lists
+
+Parameters:
+* mode - (optional),  
+  0: reload lamedb and bouquets,  
+  1: reload lamedb,  
+  2: reload bouquets,  
+  3: reload transponders,  
+  4: reloaded parentalcontrol white-/blacklist
+
+```xml
+<e2simplexmlresult>
+    <e2state>True</e2state>
+    <e2statetext>reloaded both</e2statetext>
+</e2simplexmlresult>
+```
+
+```javascript
+{
+    "message": "reloaded both", 
+    "result": true
+}
+```
+
+##tvbrowser
+
+Another interface for adding, removing, changing timers.
+
+Parameters:
+* name - (optional)
+* description - (optional)
+* disabled - (optional) if 1
+* justplay - (optional) if 1
+* afterevent - (optional) defaults to 3
+* dirname - (optional) location, defaults to preferred timer path
+* syear - 
+* smonth - 
+* sday - 
+* shour - 
+* smin - 
+* ehour -
+* emin -
+* repeated - 
+* mo, tu, we, th, fr, sa, su, ms, mf - (optional)
+* sRef - service reference
+* tags - (optional)
+* command - one of add, del, change
+
+##saveconfig
+
+Used internally to change config.
+
+Parameter:
+* key
+* value
+
+##mediaplayeradd
+##mediaplayerplay
+##mediaplayercmd
+##mediaplayercurrent
+##mediaplayerfindfile
+##mediaplayerlist
+##mediaplayerremove
+##mediaplayerload
+##mediaplayerwrite
+
+##pluginlistread
+
+##restarttwisted
+
+##powertimer
+##sleeptimer
+##external
+##settings
+##bouquets
+##epgmultigz
+##getsatellites
+##saveepg
+##loadepg
+##getsubtitles

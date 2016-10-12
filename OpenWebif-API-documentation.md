@@ -485,10 +485,10 @@ Parameter:
                 <e2servicereference>1:0:19:283D:3FB:1:C00000:0:0:0:</e2servicereference>
                 <e2servicename>Das Erste HD</e2servicename>
             </e2service>
-            ...
+            <!-- ... -->
         </e2servicelist>
     </e2bouquet>
-    ...
+    <!-- ... -->
 </e2servicelistrecursive>
 ```
 
@@ -502,11 +502,11 @@ Parameter:
                     "servicereference": "1:0:19:283D:3FB:1:C00000:0:0:0:",
                     "servicename": "Das Erste HD"
                 },
-                ...
+                // ...
             ],
             "servicename": "Favourites"
         },
-        ...
+        // ...
     ],
     "result": true
 }
@@ -526,7 +526,7 @@ Parameter:
         <e2servicereference>1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "userbouquet.favourites.tv" ORDER BY bouquet</e2servicereference>
         <e2servicename>Favourites</e2servicename>
     </e2service>
-    ...
+    <!-- ... -->
 </e2servicelist>
 ```
 
@@ -537,7 +537,7 @@ with `sRef` parameter:
 		<e2servicereference>1:0:19:2B8E:3F2:1:C00000:0:0:0:</e2servicereference>
 		<e2servicename>3sat HD</e2servicename>
 	</e2service>
-	...
+	<!-- ... -->
 </e2servicelist>
 ```
 
@@ -550,7 +550,7 @@ JSOn replies:
             "servicereference": "1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet",
             "servicename": "Favourites"
         },
-        ...
+        // ...
     ]
 }
 ```
@@ -564,7 +564,7 @@ with sRef parameter:
             "servicereference": "1:0:19:283D:3FB:1:C00000:0:0:0:",
             "servicename": "Das Erste HD"
         },
-        ...
+        // ...
         {
             "servicereference": "1:0:19:2B7A:3F3:1:C00000:0:0:0:",
             "servicename": "zdf_neo HD"
@@ -575,7 +575,7 @@ with sRef parameter:
 
 ##servicesm3u
 
-Mostly equals getservices.
+Returns a m3u list as in `getservices` when in XML context. In JSON context the output is the same as in `getservices`.
 
 Parameter:
 * bRef - service reference
@@ -674,6 +674,727 @@ Return the parental control list
     "services": [],
     "type": "blacklist",
     "result": true
+}
+```
+
+##servicelistplayable
+
+Returns list of playable services from a service reference query (bouquet).
+
+Parameters:
+* sRef - (optional) service reference
+* sRefPlaying - (optional) service reference playing
+
+```xml
+<e2servicelistplayable>
+    <e2serviceplayable>
+        <e2servicereference>1:0:19:283D:3FB:1:C00000:0:0:0:</e2servicereference>
+        <e2isplayable>True</e2isplayable>
+    </e2serviceplayable>
+    ...
+</e2servicelistplayable>
+```
+
+```json
+{
+    "services": [
+        {
+            "servicereference": "1:0:19:283D:3FB:1:C00000:0:0:0:",
+            "isplayable": true
+        },
+        // ...
+    ],
+    "result": true
+}
+```
+
+##serviceplayable
+
+Returns if service is playable.
+
+Parameters:
+* sRef - (optional) service reference
+* sRefPlaying - (optional) service reference of running service
+
+```xml
+<e2serviceplayable>
+	<e2servicereference>1:0:19:283D:3FB:1:C00000:0:0:0:</e2servicereference>
+	<e2isplayable>True</e2isplayable>
+</e2serviceplayable>
+```
+
+```json
+{
+    "result": true,
+    "service": {
+        "servicereference": "1:0:19:283D:3FB:1:C00000:0:0:0:",
+        "isplayable": true
+    }
+}
+```
+
+##addlocation
+
+Parameters:
+* dirname - dirname of new location
+* createFolder - (optional) if 1, create folder
+
+Possible answers:
+
+```xml
+<e2simplexmlresult>
+    <e2state>False</e2state>
+    <e2statetext>Path '/media/hdd/newdir' does not exist</e2statetext>
+</e2simplexmlresult>
+```
+
+```xml
+<e2simplexmlresult>
+    <e2state>True</e2state>
+    <e2statetext>Location '/media/hdd/newdir' added succesfully</e2statetext>
+</e2simplexmlresult>
+```
+
+```xml
+<e2simplexmlresult>
+    <e2state>False</e2state>
+    <e2statetext>Location '/media/hdd/newdir' is already existing</e2statetext>
+</e2simplexmlresult>
+```
+
+```json
+{
+    "message": "Path '/media/hdd/newdir' does not exist", 
+    "result": false
+}
+```
+
+```json
+{
+    "message": "Location '/media/hdd/newdir' added succesfully", 
+    "result": false
+}
+```
+
+```json
+{
+    "message": "Location '/media/hdd/newdir' is already existing", 
+    "result": false
+}
+```
+
+##removelocation
+
+Remove movie location.
+
+Parameter:
+* dirname - location to remove
+
+```xml
+<e2simplexmlresult>
+    <e2state>True</e2state>
+    <e2statetext>Location '/media/hdd/newdir' removed succesfully</e2statetext>
+</e2simplexmlresult>
+```
+
+```xml
+<e2simplexmlresult>
+    <e2state>False</e2state>
+    <e2statetext>Location '/media/hdd/newdir' does not exist</e2statetext>
+</e2simplexmlresult>
+```
+
+```json
+{
+    "message": "Location '/media/hdd/newdir' removed succesfully", 
+    "result": true
+}
+```
+
+
+```json
+{
+    "message": "Location '/media/hdd/newdir' does not exist",
+    "result": false
+}
+```
+
+##message
+
+Sends message to tv.
+
+Parameters:
+* text - message to send
+* type - (number) 0: YESNO, 1: INFO, 2: WARNING, 3: ERROR
+* timeout - (optional, number) seconds to display message; defaults to -1: infinitly
+
+```xml
+<e2simplexmlresult>
+    <e2state>True</e2state>
+    <e2statetext>Nachricht erfolgreich verschickt!</e2statetext>
+</e2simplexmlresult>
+```
+
+```json
+{
+    "message": "Nachricht erfolgreich verschickt!", 
+    "result": true
+}
+```
+
+##messageanswer
+
+Returns the response of the message; if the dialog was not answered, the default answer is returned.
+
+```xml
+<e2simplexmlresult>
+    <e2state>True</e2state>
+    <e2statetext>Antwort lautet JA!</e2statetext>
+</e2simplexmlresult>```
+
+```json
+{
+    "message": "Antwort lautet JA!", 
+    "result": true
+}
+```
+
+##movielist
+
+Returns the list of movies.
+
+Parameters:
+* tag - (optional)
+* dirname - (optional) full path to directory to scan for movies.
+
+```xml
+<e2movielist>
+	<e2movie>
+		<e2servicereference>1:0:0:0:0:0:0:0:0:0:/media/hdd/movie/20161009 2215 - Pro7 MAXX HD - ran Football_ 5_ Spieltag NFL - Cincinnati Bengals at Dallas Cowboys.ts</e2servicereference>
+		<e2title>ran Football: 5. Spieltag NFL - Cincinnati Bengals at Dallas Cowboys</e2title>
+		<e2description>Sport, D 2016</e2description>
+		<e2descriptionextended>Am fünften Spieltag der National Football League sind die Cincinnati Bengals bei den Dallas Cowboys in Texas zu Gast. Kommentiert wird die Begegnung von Florian Schmidt-Sommerfeld, der Experte im Studio ist Roman Motzkus.</e2descriptionextended>
+		<e2servicename>Pro7 MAXX HD</e2servicename>
+		<e2time>1476044100</e2time>
+		<e2length>224:57</e2length>
+		<e2tags></e2tags>
+		<e2filename>/media/hdd/movie/20161009 2215 - Pro7 MAXX HD - ran Football_ 5_ Spieltag NFL - Cincinnati Bengals at Dallas Cowboys.ts</e2filename>
+		<e2filesize>17298616396</e2filesize>
+	</e2movie>
+	<e2movie>
+		<e2servicereference>1:0:0:0:0:0:0:0:0:0:/media/hdd/movie/20160711 1510 - SWR RP HD - Auf Schottlands Whisky-Routen.ts</e2servicereference>
+		<e2title>Auf Schottlands Whisky-Routen</e2title>
+		<e2description>Aus der Reihe "Länder - Menschen - Abenteuer"</e2description>
+		<e2descriptionextended>Seit 1.000 Jahren brennt man überall in Europa geistige Getränke, Spirituosen, volkstümlich Schnaps genannt. Ob Wodka, Whisky, Obstbrand oder Absinth, Europas Essenzen und Destillate sind ein hochprozentiges Kulturerbe. In ihnen spiegeln sich Landschaft, Geschichte und Lebensart einer Region. - Whisky ist mehr als gebranntes Gerstenmalz, er ist der Stolz der Schotten. Wie die meisten Spirituosen wurde schottischer Whisky zunächst als Medizin verwendet. Heute ist er das hochprozentige Genussmittel mit dem besten Ruf weltweit und beschert den Schotten einen Exportumsatz von jährlich sechs Milliarden Euro.Produziert in HD</e2descriptionextended>
+		<e2servicename>SWR RP HD</e2servicename>
+		<e2time>1468242600</e2time>
+		<e2length>54:59</e2length>
+		<e2tags></e2tags>
+		<e2filename>/media/hdd/movie/20160711 1510 - SWR RP HD - Auf Schottlands Whisky-Routen.ts</e2filename>
+		<e2filesize>5856274072</e2filesize>
+	</e2movie>
+	<!-- ... -->
+</e2movielist>
+```
+
+```json
+{
+    "directory": "\/media\/hdd\/movie\/",
+    "movies": [
+        {
+            "filename_stripped": "20161009 2215 - Pro7 MAXX HD - ran Football_ 5_ Spieltag NFL - Cincinnati Bengals at Dallas Cowboys.ts",
+            "description": "Sport, D 2016",
+            "tags": "",
+            "serviceref": "1:0:0:0:0:0:0:0:0:0:\/media\/hdd\/movie\/20161009 2215 - Pro7 MAXX HD - ran Football_ 5_ Spieltag NFL - Cincinnati Bengals at Dallas Cowboys.ts",
+            "filename": "\/media\/hdd\/movie\/20161009 2215 - Pro7 MAXX HD - ran Football_ 5_ Spieltag NFL - Cincinnati Bengals at Dallas Cowboys.ts",
+            "eventname": "ran Football: 5. Spieltag NFL - Cincinnati Bengals at Dallas Cowboys",
+            "length": "224:57",
+            "servicename": "Pro7 MAXX HD",
+            "begintime": "9.10., 22:15",
+            "lastseen": 0,
+            "fullname": "1:0:0:0:0:0:0:0:0:0:\/media\/hdd\/movie\/20161009 2215 - Pro7 MAXX HD - ran Football_ 5_ Spieltag NFL - Cincinnati Bengals at Dallas Cowboys.ts",
+            "recordingtime": 1476044100,
+            "descriptionExtended": "Am f\u00fcnften Spieltag der National Football League sind die Cincinnati Bengals bei den Dallas Cowboys in Texas zu Gast. Kommentiert wird die Begegnung von Florian Schmidt-Sommerfeld, der Experte im Studio ist Roman Motzkus.",
+            "filesize": 17298616396
+        },
+        {
+            "filename_stripped": "20160711 1510 - SWR RP HD - Auf Schottlands Whisky-Routen.ts",
+            "description": "Aus der Reihe \"L\u00e4nder - Menschen - Abenteuer\"",
+            "tags": "",
+            "serviceref": "1:0:0:0:0:0:0:0:0:0:\/media\/hdd\/movie\/20160711 1510 - SWR RP HD - Auf Schottlands Whisky-Routen.ts",
+            "filename": "\/media\/hdd\/movie\/20160711 1510 - SWR RP HD - Auf Schottlands Whisky-Routen.ts",
+            "eventname": "Auf Schottlands Whisky-Routen",
+            "length": "54:59",
+            "servicename": "SWR RP HD",
+            "begintime": "11.7., 15:10",
+            "lastseen": 0,
+            "fullname": "1:0:0:0:0:0:0:0:0:0:\/media\/hdd\/movie\/20160711 1510 - SWR RP HD - Auf Schottlands Whisky-Routen.ts",
+            "recordingtime": 1468242600,
+            "descriptionExtended": "Seit 1.000 Jahren brennt man \u00fcberall in Europa geistige Getr\u00e4nke, Spirituosen, volkst\u00fcmlich Schnaps genannt. Ob Wodka, Whisky, Obstbrand oder Absinth, Europas Essenzen und Destillate sind ein hochprozentiges Kulturerbe. In ihnen spiegeln sich Landschaft, Geschichte und Lebensart einer Region. - Whisky ist mehr als gebranntes Gerstenmalz, er ist der Stolz der Schotten. Wie die meisten Spirituosen wurde schottischer Whisky zun\u00e4chst als Medizin verwendet. Heute ist er das hochprozentige Genussmittel mit dem besten Ruf weltweit und beschert den Schotten einen Exportumsatz von j\u00e4hrlich sechs Milliarden Euro.\u008aProduziert in HD",
+            "filesize": 5856274072
+        }
+    ],
+    "bookmarks": [
+        "Diverse",
+        "Dokumentationen",
+        "Filme",
+        "Musik",
+        "Serien",
+        "Sport"
+    ]
+}
+```
+
+##fullmovielist
+
+Returns all movies from all locations in `getlocations`. Does not return XML.  
+Returns a "locations" array instead of a "bookmarks" array, output is otherwise identical to `movielist`.
+
+##movielisthtml
+
+Returns a HTML formatted list of movies as in `movielist` when in XML context. JSON output is the same as in `movielist`.
+
+##movielistm3u
+
+Returns a m3u list of movies as in `movielist` when in XML context. JSON output is the same as in `movielist`.
+
+##movielistrss
+
+Returns a RSS formatted list of movies as in `movielist` when in XML context. JSON output is the same as in `movielist`.
+
+##moviedelete
+
+Parameters:
+* sRef
+* force - (optional)
+
+##moviemove
+
+Parameters:
+* sRef
+* dirname
+
+##movierename
+
+Parameters:
+* sRef
+* newname
+
+##movietags
+
+Parameters:
+* sref - (optional)
+* add - (optional)
+* del - (optional)
+
+##gettags
+
+The same as `movietags` without parameters.
+
+##timerlist
+
+Returns a list of existing timers.
+
+```xml
+<e2timerlist>
+	<e2timer>
+		<e2servicereference>1:0:19:EF74:3F9:1:C00000:0:0:0:</e2servicereference>
+		<e2servicename>SAT.1 HD</e2servicename>
+		<e2eit>39350</e2eit>
+		<e2name>Navy CIS: L.A.</e2name>
+		<e2description>Kein Rauch ohne Feuer, Crime-Serie, USA 2016</e2description>
+		<e2descriptionextended>Ein Feuerwehrmann stirbt bei einem Brand in einer Fabrik. Seine Leiche wird in einem Spezial-Container gefunden, den das Verteidigungsministerium für die Aufbewahrung brisanter Dokumente nutzt. Da ein Überwachungsvideo Fragen zum Einsatz der Retter aufwirft, schleusen sich Sam und Callen undercover bei der Feuerwehr ein. Schon bald stoßen sie auf einige Ungereimtheiten in der Truppe und haben mit Brandermittler Hackett einen ersten Verdächtigen im Visier.
+
+Regie: James Hanlon
+Drehbuch: Andrew Bartels
+Komponist: Jay Ferguson
+Kamera: Victor Hammer
+
+Darsteller:
+Chris O'Donnell (Special Agent G. Callen)
+ LL Cool J (Special Agent Sam Hanna)
+Daniela Ruah (Special Agent Kensi Blye)
+Linda Hunt (Henrietta "Hetty" Lange)
+Eric Christian Olsen (Marty Deeks)
+Barrett Foa (Eric Beale)
+Renée Felice Smith (Nell Jones)
+Miguel Ferrer (Owen Granger)
+Steven Flynn (Arson Investigator Peter Hackett)</e2descriptionextended>
+		<e2disabled>0</e2disabled>
+		<e2timebegin>1476644933</e2timebegin>
+		<e2timeend>1476649083</e2timeend>
+		<e2duration>4150</e2duration>
+		<e2startprepare>1476644913</e2startprepare>
+		<e2justplay>0</e2justplay>
+		<e2afterevent>3</e2afterevent>
+		<e2location>None</e2location>
+		<e2tags></e2tags>
+		<e2logentries>[(1476254301, 15, 'record time changed, start prepare is now: Sun Oct 16 21:08:33 2016'), (1476254484, 501, '[AutoTimer] Warning, AutoTimer NCIS LA messed with a timer which might not belong to it.'), (1476254484, 501, '[AutoTimer] AutoTimer modified timer: Navy CIS: L.A. .'), (1476265663, 501, '[AutoTimer] Warning, AutoTimer NCIS LA messed with a timer which might not belong to it.'), (1476265663, 501, '[AutoTimer] AutoTimer modified timer: Navy CIS: L.A. .')]</e2logentries>
+		<e2filename></e2filename>
+		<e2backoff>0</e2backoff>
+		<e2nextactivation></e2nextactivation>
+		<e2firsttryprepare>True</e2firsttryprepare>
+		<e2state>0</e2state>
+		<e2repeated>0</e2repeated>
+		<e2dontsave>0</e2dontsave>
+		<e2cancled>False</e2cancled>
+		<e2toggledisabled>1</e2toggledisabled>
+		<e2toggledisabledimg>off</e2toggledisabledimg>
+		<e2alwayszap>-1</e2alwayszap>
+	</e2timer>
+</e2timerlist>
+```
+
+```json
+{
+    "timers": [
+        {
+            "begin": 1476644933,
+            "description": "Kein Rauch ohne Feuer, Crime-Serie, USA 2016",
+            "tags": "",
+            "firsttryprepare": true,
+            "always_zap": -1,
+            "toggledisabled": 1,
+            "dontsave": 0,
+            "backoff": 0,
+            "disabled": 0,
+            "asrefs": "",
+            "repeated": 0,
+            "servicename": "SAT.1 HD",
+            "duration": 4150,
+            "dirname": "None",
+            "realend": "16.10.2016 22:18",
+            "descriptionextended": "Ein Feuerwehrmann stirbt bei einem Brand in einer Fabrik. Seine Leiche wird in einem Spezial-Container gefunden, den das Verteidigungsministerium f\u00fcr die Aufbewahrung brisanter Dokumente nutzt. Da ein \u00dcberwachungsvideo Fragen zum Einsatz der Retter aufwirft, schleusen sich Sam und Callen undercover bei der Feuerwehr ein. Schon bald sto\u00dfen sie auf einige Ungereimtheiten in der Truppe und haben mit Brandermittler Hackett einen ersten Verd\u00e4chtigen im Visier.\n\nRegie: James Hanlon\nDrehbuch: Andrew Bartels\nKomponist: Jay Ferguson\nKamera: Victor Hammer\n\nDarsteller:\nChris O'Donnell (Special Agent G. Callen)\n LL Cool J (Special Agent Sam Hanna)\nDaniela Ruah (Special Agent Kensi Blye)\nLinda Hunt (Henrietta \"Hetty\" Lange)\nEric Christian Olsen (Marty Deeks)\nBarrett Foa (Eric Beale)\nRen\u00e9e Felice Smith (Nell Jones)\nMiguel Ferrer (Owen Granger)\nSteven Flynn (Arson Investigator Peter Hackett)",
+            "name": "Navy CIS: L.A.",
+            "startprepare": 1476644913,
+            "realbegin": "16.10.2016 21:08",
+            "end": 1476649083,
+            "eit": 39350,
+            "vpsplugin_overwrite": false,
+            "afterevent": 3,
+            "justplay": 0,
+            "serviceref": "1:0:19:EF74:3F9:1:C00000:0:0:0:",
+            "filename": null,
+            "toggledisabledimg": "off",
+            "state": 0,
+            "logentries": [
+                [
+                    1476254301,
+                    15,
+                    "record time changed, start prepare is now: Sun Oct 16 21:08:33 2016"
+                ],
+                [
+                    1476254484,
+                    501,
+                    "[AutoTimer] Warning, AutoTimer NCIS LA messed with a timer which might not belong to it."
+                ],
+                [
+                    1476254484,
+                    501,
+                    "[AutoTimer] AutoTimer modified timer: Navy CIS: L.A. ."
+                ],
+                [
+                    1476265663,
+                    501,
+                    "[AutoTimer] Warning, AutoTimer NCIS LA messed with a timer which might not belong to it."
+                ],
+                [
+                    1476265663,
+                    501,
+                    "[AutoTimer] AutoTimer modified timer: Navy CIS: L.A. ."
+                ]
+            ],
+            "nextactivation": null,
+            "vpsplugin_time": -1,
+            "cancelled": false,
+            "vpsplugin_enabled": false
+        }
+    ],
+    "result": true,
+    "locations": [
+        "\/media\/hdd\/movie\/",
+        "\/media\/hdd1\/"
+    ]
+}
+```
+
+##timeradd
+
+Add a new timer entry.
+
+Parameters:
+* sRef - service reference
+* begin - unix timestamp of begin 
+* end - unix timestamp of end
+* name - name of the timer entry
+* disabled - (optional) if 1, disable entry
+* justplay - (optional) if 1, just play
+* afterevent - (optional, number) 1: Standby, 2: Deep Standby, 3: Auto; defaults to 3
+* dirname - (optional) full path of a movie location
+* tags - (optional) space separated list of movie tags
+* repeated - (optional) if 1, create a repeat timer (?)
+* description - (optional) description
+* eit - (optional) event id; if empty OpenWebif tries to find a corresponding event id from EPG cache
+* always_zap - (optional) if 1, create a zap timer
+
+##timeraddbyeventid
+
+Add a new timer entry from existing event id.
+
+Parameters:
+* sRef - service reference
+* eventid - event id
+* justplay - (optional) if 1, just play
+* dirname - (optional) full path of a movie location
+* tags - (optional) space separated list of movie tags
+* always_zap - (optional) if 1, create a zap timer
+
+##timerchange
+
+Change timer entry parameters.
+
+Parameters:
+* sRef - service reference
+* begin - unix timestamp of begin 
+* end - unix timestamp of end
+* name - name of the timer entry
+* channelOld - old service reference
+* beginOld - old unix timestamp of begin
+* endOld - old unix timestamp of end
+* disabled - (optional) if 1, disable entry
+* justplay - (optional) if 1, just play
+* afterevent - (optional, number) 1: Standby, 2: Deep Standby, 3: Auto; defaults to 3
+* dirname - (optional) full path of a movie location
+* tags - (optional) space separated list of movie tags
+* repeated - (optional) if 1, create a repeat timer (?)
+* eit - (optional) event id; if empty OpenWebif tries to find a corresponding event id from EPG cache
+* always_zap - (optional) if 1, create a zap timer
+* description - (optional)
+
+##timertogglestatus
+
+Disable or enable existing timer.
+
+Parameters:
+* sRef
+* begin
+* end
+
+##timerdelete
+
+Delete timer.
+
+Parameters:
+* sRef
+* begin
+* end
+
+##timercleanup
+
+Delete expired timers.
+
+##timerlistwrite
+
+Save in memory timer list to disk.
+
+##vpschannels
+
+No XML output; for VPS plugin.
+
+##recordnow
+
+Record current program.
+
+Parameters:
+* infinite - (optional) record until stopped by user.
+
+##currenttime
+
+Current time of receiver.
+
+```xml
+<e2currenttime>
+    14:36:13
+</e2currenttime>
+```
+
+```json
+{
+    "status": true, 
+    "time": "14:36:13"
+}
+```
+
+##deviceinfo
+
+Device info - similar to `about`
+
+```xml
+<e2deviceinfo>
+	<e2oeversion>openvuplus 3.0</e2oeversion>
+	<e2enigmaversion>2016-07-28-vti-master (d75da0c)</e2enigmaversion>
+	<e2distroversion>VTi</e2distroversion>
+	<e2imageversion>9.0.3.</e2imageversion>
+	<e2driverdate>3.14.28-20160808.r0</e2driverdate>
+	<e2webifversion>OWIF 0.4.8</e2webifversion>
+	<e2fpversion>0</e2fpversion>
+	<e2devicename>Solo4K</e2devicename>
+	<e2frontends>
+		<e2frontend>
+			<e2name>Tuner A</e2name>
+			<e2model>Vuplus DVB-S NIM(7376 FBC) (DVB-S2)</e2model>
+		</e2frontend>
+		<e2frontend>
+			<e2name>Tuner B</e2name>
+			<e2model>Vuplus DVB-S NIM(7376 FBC) (DVB-S2)</e2model>
+		</e2frontend>
+		<e2frontend>
+			<e2name>Tuner C</e2name>
+			<e2model>Vuplus DVB-S NIM(7376 FBC) (DVB-S2)</e2model>
+		</e2frontend>
+		<e2frontend>
+			<e2name>Tuner D</e2name>
+			<e2model>Vuplus DVB-S NIM(7376 FBC) (DVB-S2)</e2model>
+		</e2frontend>
+		<e2frontend>
+			<e2name>Tuner E</e2name>
+			<e2model>Vuplus DVB-S NIM(7376 FBC) (DVB-S2)</e2model>
+		</e2frontend>
+		<e2frontend>
+			<e2name>Tuner F</e2name>
+			<e2model>Vuplus DVB-S NIM(7376 FBC) (DVB-S2)</e2model>
+		</e2frontend>
+		<e2frontend>
+			<e2name>Tuner G</e2name>
+			<e2model>Vuplus DVB-S NIM(7376 FBC) (DVB-S2)</e2model>
+		</e2frontend>
+		<e2frontend>
+			<e2name>Tuner H</e2name>
+			<e2model>Vuplus DVB-S NIM(7376 FBC) (DVB-S2)</e2model>
+		</e2frontend>
+		<e2frontend>
+			<e2name>Tuner I</e2name>
+			<e2model>Vuplus DVB-T NIM(TT3L10) (DVB-T2)</e2model>
+		</e2frontend>
+		<e2frontend>
+			<e2name>Tuner J</e2name>
+			<e2model>Vuplus DVB-T NIM(TT3L10) (DVB-T2)</e2model>
+		</e2frontend>
+	</e2frontends>
+	<e2network>
+		<e2interface>
+			<e2name>eth0</e2name>
+			<e2mac>00:1d:ec:0a:be:ae</e2mac>
+			<e2dhcp>True</e2dhcp>
+			<e2ip>192.168.0.8</e2ip>
+			<e2gateway>192.168.0.1</e2gateway>
+			<e2netmask>255.255.255.0</e2netmask>
+		</e2interface>
+	</e2network>
+	<e2hdds>
+		<e2hdd>
+			<e2model>ATA(ST2000LM003 HN-M)</e2model>
+			<e2capacity>1.82 TB</e2capacity>
+			<e2free>1405.121 GB</e2free>
+		</e2hdd>
+		<e2hdd>
+			<e2model>WD(Elements 10B8)</e2model>
+			<e2capacity>1.82 TB</e2capacity>
+			<e2free>573.270 GB</e2free>
+		</e2hdd>
+	</e2hdds>
+</e2deviceinfo>
+```
+
+```json
+{
+    "fp_version": 0,
+    "tuners": [
+        {
+            "type": "Vuplus DVB-S NIM(7376 FBC) (DVB-S2)",
+            "name": "Tuner A"
+        },
+        {
+            "type": "Vuplus DVB-S NIM(7376 FBC) (DVB-S2)",
+            "name": "Tuner B"
+        },
+        {
+            "type": "Vuplus DVB-S NIM(7376 FBC) (DVB-S2)",
+            "name": "Tuner C"
+        },
+        {
+            "type": "Vuplus DVB-S NIM(7376 FBC) (DVB-S2)",
+            "name": "Tuner D"
+        },
+        {
+            "type": "Vuplus DVB-S NIM(7376 FBC) (DVB-S2)",
+            "name": "Tuner E"
+        },
+        {
+            "type": "Vuplus DVB-S NIM(7376 FBC) (DVB-S2)",
+            "name": "Tuner F"
+        },
+        {
+            "type": "Vuplus DVB-S NIM(7376 FBC) (DVB-S2)",
+            "name": "Tuner G"
+        },
+        {
+            "type": "Vuplus DVB-S NIM(7376 FBC) (DVB-S2)",
+            "name": "Tuner H"
+        },
+        {
+            "type": "Vuplus DVB-T NIM(TT3L10) (DVB-T2)",
+            "name": "Tuner I"
+        },
+        {
+            "type": "Vuplus DVB-T NIM(TT3L10) (DVB-T2)",
+            "name": "Tuner J"
+        }
+    ],
+    "uptime": "6:01",
+    "enigmaver": "2016-07-28-vti-master (d75da0c)",
+    "driverdate": "3.14.28-20160808.r0",
+    "imagever": "9.0.3.",
+    "ifaces": [
+        {
+            "gw": "192.168.0.1",
+            "mac": "00:1d:ec:0a:be:ae",
+            "name": "eth0",
+            "firstpublic": null,
+            "ip": "192.168.0.8",
+            "dhcp": true,
+            "v4prefix": 24,
+            "ipv6": "keine\/reines IPv4-Netzwerk",
+            "mask": "255.255.255.0"
+        }
+    ],
+    "brand": "Vu+",
+    "boxtype": "solo4k",
+    "machinebuild": "solo4k",
+    "kinopoisk": false,
+    "imagedistro": "VTi",
+    "oever": "openvuplus 3.0",
+    "hdd": [
+        {
+            "model": "ATA(ST2000LM003 HN-M)",
+            "capacity": "1.82 TB",
+            "labelled_capacity": "2 TB",
+            "free": "1405.121 GB"
+        },
+        {
+            "model": "WD(Elements 10B8)",
+            "capacity": "1.82 TB",
+            "labelled_capacity": "2 TB",
+            "free": "573.270 GB"
+        }
+    ],
+    "mem1": "2067980 kB",
+    "mem2": "773604 kB",
+    "chipset": "7376",
+    "model": "Solo4K",
+    "transcoding": true,
+    "webifver": "OWIF 0.4.8",
+    "kernelver": "3.14.28"
 }
 ```
 

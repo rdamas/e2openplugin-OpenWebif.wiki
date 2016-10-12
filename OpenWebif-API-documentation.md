@@ -1,10 +1,12 @@
-#OpenWebif API documentation
+#Calling API methods
 
-##Calling API methods
+The OpenWebif API in general either creates XML or JSON results, depending on which prefix you use to call the API. Using /web/\<method> creates XML answers whereas /api/\<method> returns JSON objects. XML and JSON answers do not necessarily return the same information.
 
-The OpenWebif API in general either creates XML or JSON results, depending on which prefix you use to call the API. Using /web/\<method> creates XML answers whereas /api/\<method> replies with JSON objects.
+#API methods
 
 ##about
+
+Gives information about hardware, software and running service.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -89,7 +91,7 @@ The OpenWebif API in general either creates XML or JSON results, depending on wh
 </e2abouts>
 ```
 
-oder:
+or as JSON object:
 
 ```json
 {
@@ -206,6 +208,8 @@ oder:
 
 ##statusinfo
 
+Returns information about running service. Does not return a XML answer.
+
 ```json
 {
     "inStandby": "false",
@@ -225,6 +229,8 @@ oder:
 ```
 
 ##tunersignal
+
+Return tuner signal strength.
 
 ```xml
 <e2frontendstatus>
@@ -379,6 +385,34 @@ For a list of valid commands inspect the files under /public/static/remotes/
 ```json
 {
     "message": "RC command '11' has been issued",
+    "result": true
+}
+```
+
+##powerstate
+
+Returns current power state of receiver. Can change to a new power state.
+
+Parameters:
+* newstate - (optional) number; one of   
+	0: Toggle StandBy  
+	1: DeepStandBy  
+	2: Reboot  
+	3: Restart Enigma  
+	4: Wakeup  
+	5: Standby
+
+```xml
+<e2powerstate>
+	<e2instandby>
+		false
+	</e2instandby>
+</e2powerstate>
+```
+
+```json
+{
+    "instandby": false,
     "result": true
 }
 ```

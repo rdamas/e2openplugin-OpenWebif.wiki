@@ -1884,18 +1884,78 @@ Parameters:
 
 Used internally to change config.
 
-Parameter:
+Parameters:
 * key
 * value
 
 ##mediaplayeradd
+
+Add file to MediaPlayer.
+
+Parameters:
+* file - filename
+
 ##mediaplayerplay
+
+Add file to Playlist or load a playlist and start playing.
+
+Parameters:
+* file - filename
+* root - (optional) "playlist"
+
 ##mediaplayercmd
+Issue a MediaPlayer command
+
+Parameters:
+* command - one of play, pause, stop, next, previous, shuffle, clear, exit
+
+```xml
+<e2simplexmlresult>
+    <e2state>True</e2state>
+    <e2statetext>Command 'play' executed</e2statetext>
+</e2simplexmlresult>
+```
+
+```javascript
+{
+    "message": "Command 'play' executed", 
+    "result": true
+}
+```
+
 ##mediaplayercurrent
+
+Show information about current title.
+
+If not active - XML: exception.
+```javascript
+{
+    "message": "Mediaplayer not active", 
+    "result": false
+}
+```
+
+If active:
+
+
 ##mediaplayerfindfile
+
 ##mediaplayerlist
+
+Show files of type "types" in "path".
+
+Parameters:
+* path - (optional)
+* types - (optional)
+
 ##mediaplayerremove
 ##mediaplayerload
+
+Load Playlist.
+
+Parameters:
+* filename
+
 ##mediaplayerwrite
 
 ##pluginlistread

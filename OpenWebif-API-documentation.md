@@ -1713,9 +1713,30 @@ Parameters:
 
 ##event
 
+Get event data for event specified by service reference and event id.
+
 Parameters:
 * sref - service reference
-* idev - ???
+* idev - event id
+
+```javascript
+{
+    "event": {
+        "begin": 1477605300,
+        "recording_margin_after": 5,
+        "end": "00:35",
+        "title": "ZDFzeit",
+        "begin_str": "23:55",
+        "sref": "1:0:19:2BA2:3F2:1:C00000:0:0:0:",
+        "longdesc": "Dokumentation, Deutschland 2016\u008aMcDonald's ist der unangefochtene Marktf\u00fchrer auf dem deutschen Fastfood-Markt. Doch es kriselt: In welchen Bereichen ist der Platzhirsch noch super, und wo leistet er sich Schw\u00e4chen?\u008aNordsee verspricht frischen Fisch, KFC puren H\u00fchnchengeschmack, die meisten Filialen hat seit Kurzem Subway - und dann ist da noch Burger King, der angeschlagene Mitbewerber, der sich neu positionieren will. Wer schl\u00e4gt McDonald's? Das Fastfood-Duell.\u008aBuch\/Autor: Kathrin Dapper\u008aKamera: Andr\u00e9 G\u00f6tzmann, Bj\u00f6rn Schneider, Arun H\u00fcttemann\u008aHD-Produktion\u008aAltersfreigabe: 6",
+        "shortdesc": "Wer schl\u00e4gt McDonald's? - Das gro\u00dfe Fastfood-Duell mit Nelson M\u00fcller",
+        "recording_margin_before": 5,
+        "duration": 2400,
+        "id": 22658,
+        "channel": "ZDFinfo HD"
+    }
+}
+```
 
 ##getcurrent
 

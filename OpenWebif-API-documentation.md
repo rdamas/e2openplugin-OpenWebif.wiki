@@ -1981,15 +1981,227 @@ Parameters:
 
 ##pluginlistread
 
+Reads list of plugins.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<e2simplexmlresult>
+	<e2state>True</e2state>
+	<e2statetext>List of Plugins has been read</e2statetext>	
+</e2simplexmlresult>
+```
+
+```javascript
+{
+    "message": "List of Plugins has been read",
+    "result": true
+}
+```
+
 ##restarttwisted
 
+Restarts twisted; doesn't generate an answer.
+
 ##powertimer
+
+Purpose?
+
+Parameters:
+* start
+* end
+* timertype
+* repeated
+* afterevent
+* disabled
+
+If any parameter is present, all listed parameters are mandatory.
+
 ##sleeptimer
+
+Get sleep timer configuration or configure sleep timer.
+
+Parameters:
+* cmd - one of get, set
+* enabled - (mandatory for cmd=set), False: deactivates sleep timer, True activates sleep timer
+* time - (number, mandatory for enabled=True) - time in minutes between 0 and 999
+* action - (optional) defaults to "standby", one of standby, shutdown
+
+```xml
+<e2sleeptimer>
+	<e2enabled>False</e2enabled>
+	<e2minutes>30</e2minutes>
+	<e2action>shutdown</e2action>
+	<e2text>SleepTimer deaktiviert</e2text>
+</e2sleeptimer>
+```
+
+```javascript
+{
+    "action": "shutdown",
+    "minutes": 30,
+    "message": "SleepTimer deaktiviert",
+    "enabled": false
+}
+```
+
 ##external
+
+List of plugins with "original web interface" support.
+
+```xml
+<e2webifexternals>
+	<e2webifexternal>
+		<e2path>webradiofs</e2path>
+		<e2name>webradioFS</e2name>
+		<e2externalversion>14.53</e2externalversion>
+	</e2webifexternal>
+</e2webifexternals>
+```
+
+Doesn't currently work for JSON output.
+
 ##settings
+
+Read Enigma2 settings.
+
+```xml
+<e2settings>
+	<e2setting>
+		<e2settingname>config.keyboard.keymap</e2settingname>
+		<e2settingvalue>dream-de.kmap</e2settingvalue>
+	</e2setting>
+	<e2setting>
+		<e2settingname>config.misc.rcused</e2settingname>
+		<e2settingvalue>0</e2settingvalue>
+	</e2setting>
+    <!-- ... -->
+</e2settings>
+```
+
+```javascript
+{
+    "result": true,
+    "settings": [
+        [
+            "config.keyboard.keymap",
+            "dream-de.kmap"
+        ],
+        [
+            "config.misc.rcused",
+            "0"
+        ],
+        /* ... */
+    ]
+}
+```
+
 ##bouquets
+
+List of user bouquets.
+
+Parameters:
+* stype - (optional) one of tv, radio; defaults to tv.
+
+```xml
+<e2servicelist>
+	<e2service>
+		<e2servicereference>1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "userbouquet.favourites.tv" ORDER BY bouquet</e2servicereference>
+		<e2servicename>Hauptsender</e2servicename>
+	</e2service>
+    <!-- ... -->
+</e2servicelist>
+```
+
+```javascript
+{
+    "bouquets": [
+        [
+            "1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet",
+            "Hauptsender"
+        ],
+        /* ... */
+    ]
+}
+```
+
 ##epgmultigz
+
+Like epgmulti; result is returned compressed.
+
 ##getsatellites
+
+Get service references of known satellites.
+
+Parameters:
+* stype - (optional) one of tv, radio; defaults to tv.
+
+```javascript
+{
+    "satellites": [
+        {
+            "name": "Terrestrisch - Kan\u00e4le",
+            "service": "1:7:0:0:0:0:EEEE0000:0:0:0:(satellitePosition == 61166) && (type == 1) || (type == 17) || (type == 22) || (type == 25) || (type == 31) || (type == 134) || (type == 195) ORDER BY name:Terrestrisch - Kan\u00e4le"
+        },
+        {
+            "name": "Terrestrisch - Neu",
+            "service": "1:7:0:0:0:0:EEEE0000:0:0:0:(satellitePosition == 61166) && (flags == 64) && (type == 1) || (type == 17) || (type == 22) || (type == 25) || (type == 31) || (type == 134) || (type == 195) ORDER BY name:Terrestrisch - Neu"
+        },
+        {
+            "name": "Astra 1KR\/1L\/1M\/1N (19.2E) - Kan\u00e4le",
+            "service": "1:7:0:0:0:0:C00000:0:0:0:(satellitePosition == 192) && (type == 1) || (type == 17) || (type == 22) || (type == 25) || (type == 31) || (type == 134) || (type == 195) ORDER BY name:Astra 1KR\/1L\/1M\/1N (19.2E) - Kan\u00e4le"
+        },
+        {
+            "name": "Astra 1KR\/1L\/1M\/1N (19.2E) - Neu",
+            "service": "1:7:0:0:0:0:C00000:0:0:0:(satellitePosition == 192) && (flags == 64) && (type == 1) || (type == 17) || (type == 22) || (type == 25) || (type == 31) || (type == 134) || (type == 195) ORDER BY name:Astra 1KR\/1L\/1M\/1N (19.2E) - Neu"
+        }
+    ]
+}
+```
+
 ##saveepg
+
+Save EPG cache (epg.dat) to disk
+
 ##loadepg
+
+Read EPG cache (epg.dat) from disk
+
 ##getsubtitles
+
+List of available subtitles for current service
+
+```javascript
+{
+    "subtitlelist": [],
+    "result": false
+}
+```
+
+```javascript
+{
+    "subtitlelist": [
+        {
+            "lang": "deu",
+            "pid": 5105,
+            "page_nr": 1,
+            "type": 0,
+            "mag_nr": 1
+        },
+        {
+            "lang": "und",
+            "pid": 5104,
+            "page_nr": 80,
+            "type": 1,
+            "mag_nr": 1
+        },
+        {
+            "lang": "und",
+            "pid": 5104,
+            "page_nr": 153,
+            "type": 1,
+            "mag_nr": 7
+        }
+    ],
+    "result": true
+}
+```

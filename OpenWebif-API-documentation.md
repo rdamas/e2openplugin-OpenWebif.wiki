@@ -1,5 +1,8 @@
 #Table of Contents
 
+#### Preface
+[Calling API methods](#calling-api-methods)
+
 #### General Information
 [about](#about)  
 [currenttime](#currenttime)  

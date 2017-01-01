@@ -1611,7 +1611,7 @@ Like `epgbouquet`, but produces entries for more than just the now running progr
 Parameters:
 * bRef - service reference for bouquet
 * time - (optional) unix timestamp for first events
-* endTime - (optional) unix timestamp for last events
+* endTime - (optional) end time, defined as minutes in the future (1440 = one day)
 
 ##epgnow
 

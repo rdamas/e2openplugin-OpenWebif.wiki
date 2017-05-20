@@ -126,13 +126,13 @@
 [pluginlistread](#pluginlistread)  
 [restarttwisted](#restarttwisted)  
 
-#Calling API methods
+# Calling API methods
 
 The OpenWebif API in general either creates XML or JSON results, depending on which prefix you use to call the API. Using /web/\<method> creates XML answers whereas /api/\<method> returns JSON objects. XML and JSON answers do not necessarily return the same information.
 
-#API methods
+# API methods
 
-##about
+## about
 
 Gives information about hardware, software and running service.
 
@@ -334,7 +334,7 @@ or as JSON object:
 }
 ```
 
-##statusinfo
+## statusinfo
 
 Returns information about running service. Does not return a XML answer.
 
@@ -356,7 +356,7 @@ Returns information about running service. Does not return a XML answer.
 }
 ```
 
-##tunersignal
+## tunersignal
 
 Return tuner signal strength.
 
@@ -380,7 +380,7 @@ Return tuner signal strength.
 }
 ```
 
-##vol
+## vol
 
 Changes volume level.
 
@@ -409,7 +409,7 @@ With `set=state` or without Parameter the current volume level is returned:
 Parameters `set=up`, `set=down`, `set=mute`, `set=set90` change volume level and return message.  
 Parameters `set=up` and `set=down` change level with steps of 5, `set=mute` toggles mute.
 
-##getaudiotracks
+## getaudiotracks
 
 Returns audio tracks for currently running service; e.g.:
 
@@ -450,7 +450,7 @@ Returns audio tracks for currently running service; e.g.:
 }
 ```
 
-##selectaudiotrack
+## selectaudiotrack
 
 Select audio track; parameter `id=N` corresponds to the values `e2audiotrackid` and `index` returned from the method `getaudiotracks`.
 
@@ -471,7 +471,7 @@ Returns "Error" in case of an error.
 ```
 Returns `"result": false` in case of an error.
 
-##zap
+## zap
 
 Changes service.
 
@@ -493,7 +493,7 @@ Parameter:
 }
 ```
 
-##remotecontrol
+## remotecontrol
 
 Simulate remote control key press.
 
@@ -518,7 +518,7 @@ For a list of valid commands inspect the files under /public/static/remotes/
 }
 ```
 
-##powerstate
+## powerstate
 
 Returns current power state of receiver. Can change to a new power state.
 
@@ -546,19 +546,19 @@ Parameters:
 }
 ```
 
-##supports_powerup_without_waking_tv
+## supports_powerup_without_waking_tv
 
 Does not return a XML answer.
 
 Returns "true" if the image supports the function "Power on without TV", "false" otherwise.
 
-##set_powerup_without_waking_tv
+## set_powerup_without_waking_tv
 
 Does not return a XML answer.
 
 The box will power on once skipping the HDMI-CEC communication when called.
 
-##getlocations
+## getlocations
 
 Returns a list of known movie locations.
 
@@ -579,7 +579,7 @@ Returns a list of known movie locations.
 }
 ```
 
-##getcurrlocation
+## getcurrlocation
 
 Returns current or default movie list location.
 
@@ -596,7 +596,7 @@ Returns current or default movie list location.
 }
 ```
 
-##getallservices
+## getallservices
 
 Returns a list of all services in all user bouquets.
 
@@ -641,7 +641,7 @@ Parameter:
 }
 ```
 
-##getservices
+## getservices
 
 Return list of user bouquets or list of services for given service reference query.
 
@@ -702,14 +702,14 @@ with sRef parameter:
 }
 ```
 
-##servicesm3u
+## servicesm3u
 
 Returns a m3u list as in `getservices` when in XML context. In JSON context the output is the same as in `getservices`.
 
 Parameter:
 * bRef - service reference
 
-##subservices
+## subservices
 
 Returns subservices of current service.
 
@@ -789,7 +789,7 @@ Returns subservices of current service.
 }
 ```
 
-##parentcontrollist
+## parentcontrollist
 
 Return the parental control list
 
@@ -806,7 +806,7 @@ Return the parental control list
 }
 ```
 
-##servicelistplayable
+## servicelistplayable
 
 Returns list of playable services from a service reference query (bouquet).
 
@@ -837,7 +837,7 @@ Parameters:
 }
 ```
 
-##serviceplayable
+## serviceplayable
 
 Returns if service is playable.
 
@@ -862,7 +862,7 @@ Parameters:
 }
 ```
 
-##addlocation
+## addlocation
 
 Parameters:
 * dirname - dirname of new location
@@ -912,7 +912,7 @@ Possible answers:
 }
 ```
 
-##removelocation
+## removelocation
 
 Remove movie location.
 
@@ -948,7 +948,7 @@ Parameter:
 }
 ```
 
-##message
+## message
 
 Sends message to tv.
 
@@ -971,7 +971,7 @@ Parameters:
 }
 ```
 
-##messageanswer
+## messageanswer
 
 Returns the response of the message; if the dialog was not answered, the default answer is returned.
 
@@ -988,7 +988,7 @@ Returns the response of the message; if the dialog was not answered, the default
 }
 ```
 
-##movielist
+## movielist
 
 Returns the list of movies.
 
@@ -1074,53 +1074,53 @@ Parameters:
 }
 ```
 
-##fullmovielist
+## fullmovielist
 
 Returns all movies from all locations in `getlocations`. Does not return XML.  
 Returns a "locations" array instead of a "bookmarks" array, output is otherwise identical to `movielist`.
 
-##movielisthtml
+## movielisthtml
 
 Returns a HTML formatted list of movies as in `movielist` when in XML context. JSON output is the same as in `movielist`.
 
-##movielistm3u
+## movielistm3u
 
 Returns a m3u list of movies as in `movielist` when in XML context. JSON output is the same as in `movielist`.
 
-##movielistrss
+## movielistrss
 
 Returns a RSS formatted list of movies as in `movielist` when in XML context. JSON output is the same as in `movielist`.
 
-##moviedelete
+## moviedelete
 
 Parameters:
 * sRef
 * force - (optional)
 
-##moviemove
+## moviemove
 
 Parameters:
 * sRef
 * dirname
 
-##movierename
+## movierename
 
 Parameters:
 * sRef
 * newname
 
-##movietags
+## movietags
 
 Parameters:
 * sref - (optional)
 * add - (optional)
 * del - (optional)
 
-##gettags
+## gettags
 
 The same as `movietags` without parameters.
 
-##timerlist
+## timerlist
 
 Returns a list of existing timers.
 
@@ -1247,7 +1247,7 @@ Steven Flynn (Arson Investigator Peter Hackett)</e2descriptionextended>
 }
 ```
 
-##timeradd
+## timeradd
 
 Add a new timer entry.
 
@@ -1266,7 +1266,7 @@ Parameters:
 * eit - (optional) event id; if empty OpenWebif tries to find a corresponding event id from EPG cache
 * always_zap - (optional) if 1, create a zap timer
 
-##timeraddbyeventid
+## timeraddbyeventid
 
 Add a new timer entry from existing event id.
 
@@ -1278,7 +1278,7 @@ Parameters:
 * tags - (optional) space separated list of movie tags
 * always_zap - (optional) if 1, create a zap timer
 
-##timerchange
+## timerchange
 
 Change timer entry parameters.
 
@@ -1300,7 +1300,7 @@ Parameters:
 * always_zap - (optional) if 1, create a zap timer
 * description - (optional)
 
-##timertogglestatus
+## timertogglestatus
 
 Disable or enable existing timer.
 
@@ -1309,7 +1309,7 @@ Parameters:
 * begin
 * end
 
-##timerdelete
+## timerdelete
 
 Delete timer.
 
@@ -1318,26 +1318,26 @@ Parameters:
 * begin
 * end
 
-##timercleanup
+## timercleanup
 
 Delete expired timers.
 
-##timerlistwrite
+## timerlistwrite
 
 Save in memory timer list to disk.
 
-##vpschannels
+## vpschannels
 
 No XML output; for VPS plugin.
 
-##recordnow
+## recordnow
 
 Record current program.
 
 Parameters:
 * infinite - (optional) record until stopped by user.
 
-##currenttime
+## currenttime
 
 Current time of receiver.
 
@@ -1354,7 +1354,7 @@ Current time of receiver.
 }
 ```
 
-##deviceinfo
+## deviceinfo
 
 Device info - similar to `about`
 
@@ -1527,7 +1527,7 @@ Device info - similar to `about`
 }
 ```
 
-##getipv6
+## getipv6
 
 In XML context returns text: `My IP address is:`
 
@@ -1537,7 +1537,7 @@ In XML context returns text: `My IP address is:`
 }
 ```
 
-##epgbouquet
+## epgbouquet
 
 "Now" EPG for bouquet given by parameter bRef
 
@@ -1604,7 +1604,7 @@ Parameters:
 }
 ```
 
-##epgmulti
+## epgmulti
 
 Like `epgbouquet`, but produces entries for more than just the now running programs.
 
@@ -1613,21 +1613,21 @@ Parameters:
 * time - (optional) unix timestamp for first events
 * endTime - (optional) end time, defined as minutes in the future (1440 = one day)
 
-##epgnow
+## epgnow
 
 Like `epgbouquet` with time parameter not set.
 
 Parameters:
 * bRef - service reference for bouquet
 
-##epgnext
+## epgnext
 
 Like `epgbouquet` but with upcoming events
 
 Parameters:
 * bRef - service reference for bouquet
 
-##epgnownext
+## epgnownext
 
 Like `epgbouquet` but with current and upcoming events
 
@@ -1663,11 +1663,11 @@ Return value for JSON produces additionally information about running service:
 }
 ```
 
-##epgservicelistnownext
+## epgservicelistnownext
 
 Not working?
 
-##epgsearch
+## epgsearch
 
 Search EPG for search phrase.
 
@@ -1675,7 +1675,7 @@ Parameters:
 * search - search phrase
 * endtime - (optional) 
 
-##epgsearchrss
+## epgsearchrss
 
 Search EPG for search phrase. Output RSS, no difference in JSON context
 
@@ -1683,7 +1683,7 @@ Parameters:
 * search - search phrase
 * endtime - (optional) 
 
-##epgservice
+## epgservice
 
 Get EPG for a channel.
 
@@ -1692,21 +1692,21 @@ Parameters:
 * time - (optional) begin time
 * endTime - (optional) end time
 
-##epgservicenow
+## epgservicenow
 
 Get Now-EPG for a channel.
 
 Parameters:
 * sRef - service reference
 
-##epgservicenext
+## epgservicenext
 
 Get Next-EPG for a channel.
 
 Parameters:
 * sRef - service reference
 
-##epgsimilar
+## epgsimilar
 
 Get EPG suggestions for similar events like given
 
@@ -1714,7 +1714,7 @@ Parameters:
 * sRef - service reference
 * eventid - event id
 
-##event
+## event
 
 Get event data for event specified by service reference and event id.
 
@@ -1741,11 +1741,11 @@ Parameters:
 }
 ```
 
-##getcurrent
+## getcurrent
 
 Now-Next-EPG for currently running service or movie.
 
-##getpid
+## getpid
 
 ```javascript
 {
@@ -1756,21 +1756,21 @@ Now-Next-EPG for currently running service or movie.
 }
 ```
 
-##collapsemenu
+## collapsemenu
 
 Used internally for config.
 
 Parameters:
 * name
 
-##expandmenu
+## expandmenu
 
 Used internally for config.
 
 Parameters:
 * name
 
-##remotegrabscreenshot
+## remotegrabscreenshot
 
 Used internally for config.
 
@@ -1783,7 +1783,7 @@ Parameters:
 }
 ```
 
-##zapstream
+## zapstream
 
 Used internally for config.
 
@@ -1796,7 +1796,7 @@ Parameters:
 }
 ```
 
-##epgsearchtype
+## epgsearchtype
 
 Used internally for config.
 
@@ -1809,7 +1809,7 @@ Parameters:
 }
 ```
 
-##streamm3u
+## streamm3u
 
 Create a "stream.m3u" file for given service reference; use given name in m3u.
 
@@ -1819,7 +1819,7 @@ Parameters:
 * device - (optional) if phone, default to transcoding port
 * port - (optional) streaming port
 
-##tsm3u
+## tsm3u
 
 Create a m3u file for streaming a file
 
@@ -1828,7 +1828,7 @@ Parameters:
 * device - (optional) if phone, default to transcoding port
 * port - (optional) streaming port
 
-##videom3u
+## videom3u
 
 Create a "video.m3u" file for given service reference; use given name in m3u.
 
@@ -1838,7 +1838,7 @@ Parameters:
 * device - (optional) if phone, default to transcoding port
 * port - (optional) streaming port
 
-##streamcurrentm3u
+## streamcurrentm3u
 
 Create a "streamcurrent.m3u" file for current service; use given name in m3u.
 
@@ -1847,14 +1847,14 @@ Parameters:
 * device - (optional) if phone, default to transcoding port
 * port - (optional) streaming port
 
-##streamsubservices
+## streamsubservices
 
 Get subservices?
 
 Parameters:
 * sRef - (optional)
 
-##servicelistreload
+## servicelistreload
 
 Reload service lists
 
@@ -1880,7 +1880,7 @@ Parameters:
 }
 ```
 
-##tvbrowser
+## tvbrowser
 
 Another interface for adding, removing, changing timers.
 
@@ -1904,7 +1904,7 @@ Parameters:
 * tags - (optional)
 * command - one of add, del, change
 
-##saveconfig
+## saveconfig
 
 Used internally to change config.
 
@@ -1912,14 +1912,14 @@ Parameters:
 * key
 * value
 
-##mediaplayeradd
+## mediaplayeradd
 
 Add file to MediaPlayer.
 
 Parameters:
 * file - filename
 
-##mediaplayerplay
+## mediaplayerplay
 
 Add file to Playlist or load a playlist and start playing.
 
@@ -1927,7 +1927,7 @@ Parameters:
 * file - filename
 * root - (optional) "playlist"
 
-##mediaplayercmd
+## mediaplayercmd
 Issue a MediaPlayer command
 
 Parameters:
@@ -1947,7 +1947,7 @@ Parameters:
 }
 ```
 
-##mediaplayercurrent
+## mediaplayercurrent
 
 Show information about current title.
 
@@ -1962,9 +1962,9 @@ If not active - XML: exception.
 If active:
 
 
-##mediaplayerfindfile
+## mediaplayerfindfile
 
-##mediaplayerlist
+## mediaplayerlist
 
 Show files of type "types" in "path".
 
@@ -1972,17 +1972,17 @@ Parameters:
 * path - (optional)
 * types - (optional)
 
-##mediaplayerremove
-##mediaplayerload
+## mediaplayerremove
+## mediaplayerload
 
 Load Playlist.
 
 Parameters:
 * filename
 
-##mediaplayerwrite
+## mediaplayerwrite
 
-##pluginlistread
+## pluginlistread
 
 Reads list of plugins.
 
@@ -2001,11 +2001,11 @@ Reads list of plugins.
 }
 ```
 
-##restarttwisted
+## restarttwisted
 
 Restarts twisted; doesn't generate an answer.
 
-##powertimer
+## powertimer
 
 Purpose?
 
@@ -2019,7 +2019,7 @@ Parameters:
 
 If any parameter is present, all listed parameters are mandatory.
 
-##sleeptimer
+## sleeptimer
 
 Get sleep timer configuration or configure sleep timer.
 
@@ -2047,7 +2047,7 @@ Parameters:
 }
 ```
 
-##external
+## external
 
 List of plugins with "original web interface" support.
 
@@ -2063,7 +2063,7 @@ List of plugins with "original web interface" support.
 
 Doesn't currently work for JSON output.
 
-##settings
+## settings
 
 Read Enigma2 settings.
 
@@ -2098,7 +2098,7 @@ Read Enigma2 settings.
 }
 ```
 
-##bouquets
+## bouquets
 
 List of user bouquets.
 
@@ -2127,11 +2127,11 @@ Parameters:
 }
 ```
 
-##epgmultigz
+## epgmultigz
 
 Like epgmulti; result is returned compressed.
 
-##getsatellites
+## getsatellites
 
 Get service references of known satellites.
 
@@ -2161,15 +2161,15 @@ Parameters:
 }
 ```
 
-##saveepg
+## saveepg
 
 Save EPG cache (epg.dat) to disk
 
-##loadepg
+## loadepg
 
 Read EPG cache (epg.dat) from disk
 
-##getsubtitles
+## getsubtitles
 
 List of available subtitles for current service
 
